@@ -1,0 +1,97 @@
+@import "tailwindcss";
+@plugin "@tailwindcss/typography";
+
+/* Class-based dark mode driven by next-themes (which respects OS preference). */
+@custom-variant dark (&:where(.dark, .dark *));
+
+:root {
+  --bg: #f8fafc;
+  --surface: #ffffff;
+  --surface-2: #f1f5f9;
+  --fg: #0f172a;
+  --muted: #5b6b82;
+  --border: #e2e8f0;
+  --accent: #4f46e5;
+  --accent-fg: #ffffff;
+  --accent-soft: #eef2ff;
+  color-scheme: light;
+}
+
+.dark {
+  --bg: #020617;
+  --surface: #0f172a;
+  --surface-2: #131c31;
+  --fg: #f1f5f9;
+  --muted: #94a3b8;
+  --border: #1e293b;
+  --accent: #818cf8;
+  --accent-fg: #0b1020;
+  --accent-soft: #1e1b4b;
+  color-scheme: dark;
+}
+
+@theme inline {
+  --color-bg: var(--bg);
+  --color-surface: var(--surface);
+  --color-surface-2: var(--surface-2);
+  --color-fg: var(--fg);
+  --color-muted: var(--muted);
+  --color-border: var(--border);
+  --color-accent: var(--accent);
+  --color-accent-fg: var(--accent-fg);
+  --color-accent-soft: var(--accent-soft);
+  --font-sans: var(--font-jakarta), ui-sans-serif, system-ui, sans-serif;
+  --font-mono: var(--font-geist-mono), ui-monospace, monospace;
+  --font-display: var(--font-jakarta), ui-sans-serif, system-ui, sans-serif;
+}
+
+html {
+  scroll-behavior: smooth;
+  scroll-padding-top: 5rem; /* keep anchored sections clear of the sticky nav */
+}
+
+body {
+  background: var(--bg);
+  color: var(--fg);
+  overflow-x: hidden; /* safety net: no horizontal scroll */
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html { scroll-behavior: auto; }
+  *, *::before, *::after { animation-duration: 0.01ms !important; transition-duration: 0.01ms !important; }
+}
+
+/* Long words / URLs never force horizontal overflow. */
+p, li, h1, h2, h3, h4, a, td { overflow-wrap: anywhere; }
+
+/* Reusable component classes (Tailwind v4 @utility so they can be composed and support variants). */
+@utility container-page { @apply mx-auto w-full max-w-6xl px-4 sm:px-6 lg:px-8; }
+@utility card { @apply rounded-2xl border border-border bg-surface shadow-[0_4px_14px_rgb(15_23_42/0.06)]; }
+@utility btn { @apply inline-flex items-center justify-center gap-2 rounded-lg px-4 py-2 text-sm font-medium transition focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accent disabled:cursor-not-allowed disabled:opacity-60; }
+@utility btn-primary { @apply btn bg-accent text-accent-fg hover:opacity-90; }
+@utility btn-outline { @apply btn border border-border bg-surface hover:bg-surface-2; }
+@utility btn-ghost { @apply btn hover:bg-surface-2; }
+@utility btn-danger { @apply btn bg-red-600 text-white hover:bg-red-700; }
+@utility input { @apply w-full rounded-lg border border-border bg-surface px-3 py-2 text-sm text-fg placeholder:text-muted focus:border-accent focus:outline-none focus:ring-2 focus:ring-accent/30; }
+@utility label { @apply mb-1 block text-sm font-medium; }
+@utility chip { @apply inline-flex items-center rounded-full border border-border bg-surface-2 px-2.5 py-0.5 text-xs font-medium text-muted; }
+@utility section-title { @apply font-display text-3xl font-bold tracking-tight sm:text-4xl; }
+@utility section-eyebrow { @apply mb-2 text-sm font-semibold text-accent; }
+@utility meta { @apply text-xs font-medium text-muted; }
+@utility chip-accent { @apply inline-flex items-center rounded-full border border-accent/30 bg-accent-soft px-2.5 py-0.5 text-xs font-medium text-accent; }
+@utility chip-dashed { @apply inline-flex items-center rounded-full border border-dashed border-muted/50 px-2.5 py-0.5 text-xs font-medium text-muted; }
+
+/* Markdown code blocks (highlight.js) */
+.prose pre { @apply overflow-x-auto rounded-xl border border-border; background: #0d1117 !important; }
+.prose pre code.hljs { background: transparent; padding: 0; }
+.prose :not(pre) > code { @apply rounded bg-surface-2 px-1.5 py-0.5 font-normal before:content-none after:content-none; }
+.prose table { @apply block overflow-x-auto; }
+
+/* Typing caret */
+@keyframes blink { 50% { opacity: 0; } }
+.caret { animation: blink 1s step-end infinite; }
+
+@media print {
+  .no-print { display: none !important; }
+  body { background: white; color: black; }
+}
